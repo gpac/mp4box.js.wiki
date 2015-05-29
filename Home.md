@@ -2,35 +2,37 @@ Welcome to the mp4box.js wiki!
 
 ## Use cases
 
-ISOBMF read-only ("MP4Box.js simple"):
+ISOBMFF read-only:
 * simple box analysis (e.g. http://download.tsi.telecom-paristech.fr/gpac/mp4box.js/filereader.html)
   * users: dash.js (https://github.com/Dash-Industry-Forum/dash.js)
-* metadata extraction 
-  * users: research issues such as transport of Flash games
+* provide MSE helper functions
+  * RFC6381 about codecs
+* more complex use case cases:
+  * sample extraction (fragmented or not modes)
+    * users: 
+      * extraction of TTML samples (to be processed by another library)
+      * extraction of HEVC frames for BPG image visualization
+  * metadata extraction 
+    * users: research issues such as transport of Flash games
 
-ISOBMF read-write ("MP4Box.js full"):
-* on the fly fragmentation
+ISOBMF read-write:
+* on-the-fly fragmentation
   * especially non-fragmented, fast start ('moov' before 'mdat')
   * non-fragmented, no fast start
   * users: P2P
-* sample extraction (fragmented or not modes)
-  * users: extraction of TTML sample (to be processed by another library)
 
-## Constraints
+## Requirements
 
-* provide MSE helper functions
-  * RFC6381 about codecs
-* BPG image visualization
-* browser compatibility (IE10+, FF, Chrome, Safari)
+* Browsers compatibility (IE10+, FF, Chrome, Safari)
 * Node compatibility
-* Large files (tested 7+GB)
-* input delivery independant
+* Should handle Large files (tested 7+GB)
+* Should be input delivery independant
   * XHR (Node, Browser)
   * File (Node, Browser)
   * P2P
   * "Stream"
     * Progressive
-    * W3C Streams
+    * W3C Streams API
 
 ## Code
 
